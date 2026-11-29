@@ -83,7 +83,7 @@ fun AuraHomeScreen(activity: FragmentActivity, navigate: (LauncherSection) -> Un
     // wallpaper here: doing so hid the user's selected wallpaper and made theme changes appear broken.
     LaunchedEffect(Unit) { PojavAccountBridge.ensureLoaded() }
 
-    BoxWithConstraints(Modifier.fillMaxSize().background(AuraCanvas)) {
+    BoxWithConstraints(Modifier.fillMaxSize()) {
         val compact = maxWidth < 690.dp || maxHeight < 360.dp
         Box(Modifier.fillMaxSize()) {
             Box(
