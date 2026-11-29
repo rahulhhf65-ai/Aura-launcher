@@ -174,7 +174,7 @@ fun DiscordPresenceSettingsCard() {
         MiraiTextInputSettingsCard(
             value = appId,
             title = "Discord application ID",
-            summary = "Discord displays the name registered to this application ID. Enter your own Aura Launcher app ID from the Discord Developer Portal to replace the old Aerix app identity.",
+            summary = "Discord displays the name registered to this application ID. Enter your Aura Launcher app ID from the Discord Developer Portal to use your own app identity.",
             label = "Enter the application ID from your Aura Launcher Discord app",
             position = CardPosition.Bottom,
             onValueChange = { raw ->
