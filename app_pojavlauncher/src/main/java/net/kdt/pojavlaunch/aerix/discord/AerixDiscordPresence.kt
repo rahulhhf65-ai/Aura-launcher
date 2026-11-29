@@ -1,5 +1,5 @@
 /*
- * Aerix Launcher UI layer for PojavLauncher.
+ * Aura Launcher UI layer for PojavLauncher.
  * Discord Rich Presence, published from the phone to the Discord app installed on it.
  *
  * This program is free software: you can redistribute it and/or modify
@@ -42,10 +42,10 @@ import java.io.File
 import java.util.UUID
 
 /**
- * Publishes rich, clickable Discord Rich Presence cards from Aerix Launcher to the Discord app:
+ * Publishes rich, clickable Discord Rich Presence cards from Aura Launcher to the Discord app:
  *
- * 1. **Aerix Launcher Card Mode** (always used in launcher, and optionally in-game):
- *    - Published under `Aerix Launcher` (`1563812135744839771`) with crisp Aerix / modpack cover
+ * 1. **Aura Launcher Card Mode** (always used in launcher, and optionally in-game):
+ *    - Published under `Aura Launcher` (`1563812135744839771`) with crisp Aura / modpack cover
  *      art (`assets.large_image`), clickable cover & badge URLs (`large_url`, `small_url`),
  *      clickable headline & status links (`details_url`, `state_url`) opening the official Aerix
  *      Launcher website and Discord community, action buttons (`About Aerix` + `Join Discord`),
@@ -53,9 +53,9 @@ import java.util.UUID
  * 2. **Official Minecraft Game Profile Mode** (Hybrid in-game option, enabled by default):
  *    - While in-game, switches RPC connection to Minecraft's verified Discord catalog ID
  *      (`1402418491272986635`, with automatic cascade fallback to `356875570916753438` and then
- *      Aerix's ID `1563812135744839771` if a mobile client rejects external catalog IDs) so
+ *      Aura's ID `1563812135744839771` if a mobile client rejects external catalog IDs) so
  *      tapping the card on Discord opens Minecraft's native full-screen Game Profile sheet while
- *      displaying `"via Aerix Launcher"` and the Aerix badge.
+ *      displaying `"via Aura Launcher"` and the Aura badge.
  * 3. **Exit cleanup**:
  *    - Send an explicit clear before disconnecting, without a delayed alarm that wakes the app.
  *      Android may freeze or kill the process before a one-minute timer can fire.
@@ -70,10 +70,10 @@ object AerixDiscordPresence {
     private const val MAX_ASSET_URL_LEN = 256
 
     /** Official clickable destinations & artwork for Aerix Rich Presence cards. */
-    const val AERIX_WEBSITE_URL = "https://entitybrian69-bit.github.io/Aerix-launcher/"
-    const val AERIX_DISCORD_URL = "https://discord.gg/RS7q9KaCm6"
+    const val AERIX_WEBSITE_URL = "https://github.com/rahulhhf65-ai/Aura-launcher"
+    const val AERIX_DISCORD_URL = "https://discord.gg/fsZFUQy4x7"
     const val AERIX_LOGO_URL =
-        "https://raw.githubusercontent.com/entitybrian69-bit/Aerix-launcher/4a3b1c37a8d4838eaa5cb8933610db7fb6efdec5/assets/aerix-logo.png"
+        "https://raw.githubusercontent.com/rahulhhf65-ai/Aura-launcher/v3_openjdk/app_pojavlauncher/src/main/res/drawable-nodpi/aura_launcher_icon.png"
 
     /** Verified Discord catalog IDs for Minecraft's native Game Profile sheet. */
     const val MINECRAFT_PRIMARY_APP_ID = 1402418491272986635L
@@ -507,7 +507,7 @@ object AerixDiscordPresence {
     /**
      * Called right before `:launcher` kills its own PID in ContextAwareDoneListener to launch
      * GameActivity in `:game`. If Hybrid Game Profile mode will switch to Minecraft's catalog ID,
-     * sends an immediate clear on the Aerix Launcher card before detaching.
+     * sends an immediate clear on the Aura Launcher card before detaching.
      */
     @JvmStatic
     fun prepareHandoffToGame(context: Context?) {
@@ -944,11 +944,11 @@ object AerixDiscordPresence {
         val usingMinecraftProfile = isMinecraftCatalogId(connectedAppId)
         val clickable = AerixPreferences.discordClickableLinks
 
-        val cardName = if (usingMinecraftProfile) "Minecraft" else "Aerix Launcher"
+        val cardName = if (usingMinecraftProfile) "Minecraft" else "Aura Launcher"
         // status_display_type: 0 = Name ("Playing Minecraft"), 2 = Details ("In the launcher" / "Playing Minecraft 1.21")
         val statusDisplayType = if (usingMinecraftProfile) 0 else 2
         val effectiveDetails = if (usingMinecraftProfile && !details.contains("Aerix", ignoreCase = true)) {
-            "$details · via Aerix Launcher"
+            "$details · via Aura Launcher"
         } else {
             details
         }
@@ -983,16 +983,16 @@ object AerixDiscordPresence {
         val validPackIcon = activeModpackIconUrl?.takeIf { clickable && inGameMode && isValidHttpAssetUrl(it) }
         if (validPackIcon != null) {
             assets.put("large_image", validPackIcon)
-            assets.put("large_text", "$state · Aerix Launcher")
+            assets.put("large_text", "$state · Aura Launcher")
             assets.put("small_image", AERIX_LOGO_URL)
-            assets.put("small_text", "Aerix Launcher — Tap to join Discord")
+            assets.put("small_text", "Aura Launcher — Tap to join Discord")
         } else {
             assets.put("large_image", AERIX_LOGO_URL)
             assets.put("large_text", if (usingMinecraftProfile)
-                "Aerix Launcher — Minecraft Java Edition on Android" else "Aerix Launcher — Official Website & Info")
+                "Aura Launcher — Minecraft Java Edition on Android" else "Aura Launcher — Official Website & Info")
             if (usingMinecraftProfile) {
                 assets.put("small_image", AERIX_LOGO_URL)
-                assets.put("small_text", "Powered by Aerix Launcher")
+                assets.put("small_text", "Powered by Aura Launcher")
             }
         }
         if (clickable) {
@@ -1004,7 +1004,7 @@ object AerixDiscordPresence {
                 val buttons = JSONArray()
                     .put(
                         JSONObject()
-                            .put("label", "About Aerix Launcher")
+                            .put("label", "About Aura Launcher")
                             .put("url", AERIX_WEBSITE_URL)
                     )
                     .put(
@@ -1126,13 +1126,13 @@ object AerixDiscordPresence {
         const val LIBRARY = "Browsing instances"
         const val DISCOVER = "Browsing versions"
         const val CREATE_INSTANCE = "Creating an instance"
-        const val MODPACKS = "Browsing Aerix modpacks"
+        const val MODPACKS = "Browsing Aura modpacks"
         const val SETTINGS = "In settings"
         const val ACCOUNTS = "Managing accounts"
         const val FILES = "In the file browser"
         const val ABOUT = "Reading about the launcher"
         const val SOCIALS = "Chatting in Socials"
-        const val AERIX_CLIENT = "Configuring Aerix Client 1.16.5"
+        const val AERIX_CLIENT = "Configuring Aura Client 1.16.5"
         const val GENERIC = "Browsing"
 
         fun stateFor(section: String?): String = when (section?.uppercase()) {
@@ -1154,7 +1154,7 @@ object AerixDiscordPresence {
 
 /**
  * The Discord application the presence is published under, registered once for the project as
- * "Aerix Launcher" (Developer Portal → New Application). Its name is the title on the card, so it
+ * "Aura Launcher" (Developer Portal → New Application). Its name is the title on the card, so it
  * has to be this application and not a per-user one: every install shows the same card with no
  * setup. A user can still override it in Settings → Launcher; blank means "use this".
  */
