@@ -1697,7 +1697,7 @@ private fun AboutInfoTabContent(activity: FragmentActivity) {
         contentPadding = PaddingValues(bottom = AerixSpacing.xxl),
         verticalArrangement = Arrangement.spacedBy(AerixSpacing.md)
     ) {
-        // Card 1: Aerix Launcher + entitybrian + Discord (Screenshot 5 top card)
+        // Aura Launcher branding and creator credit.
         item {
             Surface(
                 modifier = Modifier.fillMaxWidth(),
@@ -1712,31 +1712,31 @@ private fun AboutInfoTabContent(activity: FragmentActivity) {
                     verticalArrangement = Arrangement.spacedBy(AerixSpacing.smPlus)
                 ) {
                     AboutRowCard(
-                        iconRes = R.drawable.ic_aerix_mark,
+                        iconRes = R.drawable.aura_launcher_icon,
                         iconTint = Color.Unspecified,
-                        title = "Aerix Launcher",
+                        title = "Aura Launcher",
                         subtitle = "Launcher Version: ${BuildConfig.VERSION_NAME}",
                         actions = {
                             AboutPillButton("Check for Updates", accent) {
                                 showUpdateDialog = true
                             }
                             AboutPillButton("Project Link", accent) {
-                                PojavNavigator.openUrl(activity, "https://github.com/entitybrian69-bit/Aerix-launcher")
+                                PojavNavigator.openUrl(activity, "https://github.com/rahulhhf65-ai/Aura-launcher")
                             }
                             AboutPillButton("Discord", accent) {
-                                PojavNavigator.openDiscord(activity)
+                                PojavNavigator.openUrl(activity, "https://discord.gg/FM85dd2Nr5")
                             }
                         }
                     )
 
                     AboutRowCard(
-                        iconRes = R.drawable.aerix_img_avatar_entitybrian,
+                        iconRes = R.drawable.aura_launcher_icon,
                         iconTint = Color.Unspecified,
-                        title = "entitybrian",
-                        subtitle = "Owner and maintainer of Aerix Launcher.",
+                        title = "Made by @theanuj1k",
+                        subtitle = "Aura Launcher creator",
                         actions = {
-                            AboutPillButton("GitHub profile", accent) {
-                                PojavNavigator.openUrl(activity, "https://github.com/entitybrian69-bit")
+                            AboutPillButton("YouTube", accent) {
+                                PojavNavigator.openUrl(activity, "https://www.youtube.com/@AnujPlayZz_0")
                             }
                         }
                     )
