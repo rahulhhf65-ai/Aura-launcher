@@ -149,7 +149,9 @@ fun AerixLauncherScreen(activity: FragmentActivity) {
             FestivalEffectsHost(festivals = festivals, modifier = Modifier.fillMaxSize()) {
                 Box(modifier = Modifier.fillMaxSize().padding(AerixWindowInsets.padding())) {
                     Row(modifier = Modifier.fillMaxSize()) {
-                        if (section != LauncherSection.SOCIALS) {
+                        // Home has its own five-button Aura dashboard; hide the legacy rail here
+                        // to avoid duplicate navigation and the extra Aerix-era account shortcuts.
+                        if (section != LauncherSection.SOCIALS && section != LauncherSection.HOME) {
                             AerixNavigationRail(
                                 selectedSection = section,
                                 onNavigate = navigate,

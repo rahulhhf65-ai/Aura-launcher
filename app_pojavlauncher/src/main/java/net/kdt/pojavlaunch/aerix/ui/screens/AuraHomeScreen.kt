@@ -1,6 +1,5 @@
 package net.kdt.pojavlaunch.aerix.ui.screens
 
-import android.graphics.BitmapFactory
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.BorderStroke
@@ -42,8 +41,6 @@ import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -52,8 +49,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.fragment.app.FragmentActivity
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import net.kdt.pojavlaunch.R
 import net.kdt.pojavlaunch.aerix.components.AerixSkinPreview3D
 import net.kdt.pojavlaunch.aerix.bridge.AerixInstance
@@ -82,31 +77,15 @@ fun AuraHomeScreen(activity: FragmentActivity, navigate: (LauncherSection) -> Un
     val account = PojavAccountBridge.current
     val accent = AerixThemeManager.currentAccent()
     val servers = remember(context) { SavedServers.load(context) }
-    var blossom by remember { mutableStateOf<ImageBitmap?>(null) }
     var instanceMenu by remember { mutableStateOf(false) }
 
-    LaunchedEffect(Unit) {
-        PojavAccountBridge.ensureLoaded()
-        blossom = withContext(Dispatchers.IO) {
-            runCatching {
-                context.assets.open("wallpapers/wp_04_crystal_river.webp").use { stream ->
-                    BitmapFactory.decodeStream(stream)?.asImageBitmap()
-                }
-            }.getOrNull()
-        }
-    }
+    // AerixBackground owns wallpaper selection and decoding. Do not draw a second hard-coded
+    // wallpaper here: doing so hid the user's selected wallpaper and made theme changes appear broken.
+    LaunchedEffect(Unit) { PojavAccountBridge.ensureLoaded() }
 
     BoxWithConstraints(Modifier.fillMaxSize().background(AuraCanvas)) {
         val compact = maxWidth < 690.dp || maxHeight < 360.dp
         Box(Modifier.fillMaxSize()) {
-            blossom?.let {
-                Image(
-                    bitmap = it,
-                    contentDescription = null,
-                    contentScale = ContentScale.Crop,
-                    modifier = Modifier.fillMaxSize()
-                )
-            }
             Box(
                 Modifier.fillMaxSize().background(
                     Brush.verticalGradient(
@@ -137,7 +116,7 @@ fun AuraHomeScreen(activity: FragmentActivity, navigate: (LauncherSection) -> Un
 
             if (!compact) {
                 Row(
-                    modifier = Modifier.fillMaxSize().padding(horizontal = 14.dp, vertical = 12.dp),
+                    modifier = Modifier.fillMaxSize().padding(start = 14.dp, end = 14.dp, top = 12.dp, bottom = 48.dp),
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -177,7 +156,7 @@ fun AuraHomeScreen(activity: FragmentActivity, navigate: (LauncherSection) -> Un
                 }
             } else {
                 Column(
-                    modifier = Modifier.fillMaxSize().padding(horizontal = 14.dp, vertical = 10.dp),
+                    modifier = Modifier.fillMaxSize().padding(start = 14.dp, end = 14.dp, top = 10.dp, bottom = 48.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     AuraBrandHeader(
@@ -208,6 +187,57 @@ fun AuraHomeScreen(activity: FragmentActivity, navigate: (LauncherSection) -> Un
                         modifier = Modifier.fillMaxWidth()
                     )
                 }
+            }
+            AuraFooter(
+                modifier = Modifier.align(Alignment.BottomCenter)
+                    .fillMaxWidth()
+                    .padding(horizontal = 14.dp, vertical = 5.dp),
+                accent = accent
+            )
+        }
+    }
+}
+
+@Composable
+private fun AuraFooter(modifier: Modifier = Modifier, accent: Color) {
+    val context = LocalContext.current
+    BoxWithConstraints(modifier) {
+        val compact = maxWidth < 620.dp
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(13.dp),
+            color = Color(0xE6080612),
+            border = BorderStroke(1.dp, AuraLine.copy(alpha = 0.62f))
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 7.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Text(
+                    text = "Discord",
+                    color = accent,
+                    fontSize = 8.sp,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.clickable {
+                        runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://discord.gg/FM85dd2Nr5"))) }
+                    }
+                )
+                if (!compact) {
+                    Text("A WORLD OF YOUR OWN", color = Color(0xFFD7CADF), fontSize = 8.sp,
+                        letterSpacing = 2.sp, fontWeight = FontWeight.ExtraBold)
+                }
+                Text("Made By · @theanuj1k", color = Color.White, fontSize = 8.sp,
+                    fontWeight = FontWeight.SemiBold, maxLines = 1)
+                Text(
+                    text = "YouTube",
+                    color = accent,
+                    fontSize = 8.sp,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.clickable {
+                        runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://www.youtube.com/@AnujPlayZz_0"))) }
+                    }
+                )
             }
         }
     }
@@ -257,7 +287,6 @@ private fun AuraShortcuts(
     iconOnly: Boolean = false,
     accent: Color = AuraPink
 ) {
-    val context = LocalContext.current
     Column(
         modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(9.dp),
@@ -281,25 +310,6 @@ private fun AuraShortcuts(
         AuraShortcutTile("Settings", "Renderer & controls", R.drawable.aerix_ic_settings_filled,
             iconOnly = iconOnly, accent = accent) { navigate(LauncherSection.SETTINGS) }
         Spacer(Modifier.weight(1f, fill = !iconOnly))
-        if (!iconOnly) {
-            Text("PLAY YOUR WAY", color = Color(0xFFDCCBFF), fontSize = 8.sp,
-                letterSpacing = 1.3.sp, fontWeight = FontWeight.Bold)
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(9.dp, Alignment.CenterHorizontally)
-            ) {
-                Text("Discord", color = AuraPink, fontSize = 8.sp, fontWeight = FontWeight.Bold,
-                    modifier = Modifier.clickable {
-                        runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://discord.gg/FM85dd2Nr5"))) }
-                    })
-                Text("YouTube", color = AuraPurple, fontSize = 8.sp, fontWeight = FontWeight.Bold,
-                    modifier = Modifier.clickable {
-                        runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://www.youtube.com/@AnujPlayZz_0"))) }
-                    })
-            }
-            Text("Made by @theanuj1k", color = Color(0xFFB4A7C2), fontSize = 7.sp,
-                letterSpacing = 0.2.sp, fontWeight = FontWeight.Medium)
-        }
     }
 }
 

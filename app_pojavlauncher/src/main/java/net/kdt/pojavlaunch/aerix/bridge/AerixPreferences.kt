@@ -108,7 +108,7 @@ object AerixPreferences {
     const val KEY_LAYOUT_TRANSPARENCY = "layoutTransparency"
     const val DEFAULT_LAYOUT_TRANSPARENCY = 100
     const val DEFAULT_ANIMATE_SPEED = 3
-    const val DEFAULT_WALLPAPER = "wp_01_lush_caves"
+    const val DEFAULT_WALLPAPER = "wp_22_amethyst_geode"
     /** Mirai AllSettings.logBufferFlushInterval default. */
     const val DEFAULT_LOG_BUFFER_FLUSH_INTERVAL = 200
 
