@@ -222,17 +222,7 @@ fun AerixLauncherScreen(activity: FragmentActivity) {
                                     trackColor = Color.Transparent
                                 )
                             }
-                        }
-                        AerixHomeUtilityRail(
-                            selectedSection = section,
-                            onNavigate = navigate,
-                            onOpenProfile = {
-                                SocialsNavigation.requestMyProfile()
-                                navigate(LauncherSection.SOCIALS)
-                            },
-                            onQuickTools = { navigate(LauncherSection.QUICK_TOOLS) },
-                            onInstances = { navigate(LauncherSection.INSTANCE_SELECTOR) }
-                        )
+                        }  
                     }
 
                     FestivalTitleText(
