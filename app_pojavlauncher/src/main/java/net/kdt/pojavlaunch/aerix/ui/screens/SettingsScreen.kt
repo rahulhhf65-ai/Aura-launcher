@@ -282,7 +282,7 @@ private fun FontStylesTab(activity: FragmentActivity) {
                     Column(Modifier.weight(1f)) {
                         Text(choice.label, fontFamily = previewFamily, fontSize = 16.sp,
                             color = AerixSurface.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        Text("Aerix Launcher · Aa 123", fontFamily = previewFamily, fontSize = 12.sp,
+                        Text("Aura Launcher · Aa 123", fontFamily = previewFamily, fontSize = 12.sp,
                             color = AerixSurface.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                     RadioButton(selected = active, onClick = { AerixFonts.select(activity, choice) },
@@ -388,7 +388,7 @@ private fun RendererTabContent(activity: FragmentActivity) {
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     Text(
-                        text = "Aerix Launcher v${BuildConfig.VERSION_NAME} \u2022 Built by entitybrian",
+                        text = "Aura Launcher v${BuildConfig.VERSION_NAME} \u2022 Made by @theanuj1k",
                         style = MaterialTheme.typography.labelLarge,
                         fontWeight = FontWeight.SemiBold,
                         color = AerixSurface.textPrimary
