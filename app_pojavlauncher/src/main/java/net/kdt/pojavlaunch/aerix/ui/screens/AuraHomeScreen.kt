@@ -188,7 +188,7 @@ fun AuraHomeScreen(activity: FragmentActivity, navigate: (LauncherSection) -> Un
                     )
                     Row(Modifier.weight(1f).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         AuraShortcuts(navigate, Modifier.width(56.dp).fillMaxHeight(), iconOnly = true, accent = accent)
-                        AuraCharacterStage(account?.username, account, Modifier.weight(1f).fillMaxHeight())
+                        AuraCharacterStage(account?.username, account, accent, Modifier.weight(1f).fillMaxHeight())
                     }
                     AuraCompactControls(
                         selected = selected,
