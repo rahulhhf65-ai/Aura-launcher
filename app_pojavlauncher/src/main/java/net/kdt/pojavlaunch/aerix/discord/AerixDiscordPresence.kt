@@ -1009,7 +1009,7 @@ object AerixDiscordPresence {
                     )
                     .put(
                         JSONObject()
-                            .put("label", "Join Aerix Discord")
+                            .put("label", "Join Aura Discord")
                             .put("url", AERIX_DISCORD_URL)
                     )
                 activity.put("buttons", buttons)
