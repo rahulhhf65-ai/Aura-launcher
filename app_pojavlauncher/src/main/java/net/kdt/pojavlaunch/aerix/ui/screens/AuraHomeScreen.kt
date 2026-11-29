@@ -215,7 +215,7 @@ private fun AuraFooter(modifier: Modifier = Modifier, accent: Color) {
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Text(
-                    text = "Discord",
+                    text = "discord.gg/FM85dd2Nr5",
                     color = accent,
                     fontSize = 8.sp,
                     fontWeight = FontWeight.Bold,
@@ -230,7 +230,7 @@ private fun AuraFooter(modifier: Modifier = Modifier, accent: Color) {
                 Text("Made By · @theanuj1k", color = Color.White, fontSize = 8.sp,
                     fontWeight = FontWeight.SemiBold, maxLines = 1)
                 Text(
-                    text = "YouTube",
+                    text = "@AnujPlayZz_0",
                     color = accent,
                     fontSize = 8.sp,
                     fontWeight = FontWeight.Bold,

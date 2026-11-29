@@ -95,7 +95,7 @@ object AerixPreferences {
     /** Attach modpack art, clickable info URLs, and action buttons to Discord Rich Presence cards. */
     const val KEY_DISCORD_CLICKABLE_LINKS = "aerixDiscordClickableLinks"
 
-    const val DEFAULT_CUSTOM_COLOR = 0xFF8DEFE0.toInt()
+    const val DEFAULT_CUSTOM_COLOR = 0xFFB000FF.toInt()
     const val DEFAULT_BACKGROUND_OPACITY = 60
 
     /**
@@ -114,7 +114,7 @@ object AerixPreferences {
 
     private var prefs: SharedPreferences? = null
 
-    var colorTheme by mutableStateOf(AerixColorTheme.AERIX)
+    var colorTheme by mutableStateOf(AerixColorTheme.CUSTOM)
         private set
     var customColor by mutableIntStateOf(DEFAULT_CUSTOM_COLOR)
         private set
@@ -215,8 +215,8 @@ object AerixPreferences {
         val p = context.applicationContext.getSharedPreferences(FILE, Context.MODE_PRIVATE)
         prefs = p
         colorTheme = runCatching {
-            AerixColorTheme.valueOf(p.getString(KEY_COLOR_THEME, AerixColorTheme.AERIX.name)!!)
-        }.getOrDefault(AerixColorTheme.AERIX)
+            AerixColorTheme.valueOf(p.getString(KEY_COLOR_THEME, AerixColorTheme.CUSTOM.name)!!)
+        }.getOrDefault(AerixColorTheme.CUSTOM)
         customColor = p.getInt(KEY_CUSTOM_COLOR, DEFAULT_CUSTOM_COLOR)
         backgroundOpacity = p.getInt(KEY_BACKGROUND_OPACITY, DEFAULT_BACKGROUND_OPACITY).coerceIn(20, 100)
         layoutTransparency = p.getInt(KEY_LAYOUT_TRANSPARENCY, DEFAULT_LAYOUT_TRANSPARENCY).coerceIn(25, 100)
