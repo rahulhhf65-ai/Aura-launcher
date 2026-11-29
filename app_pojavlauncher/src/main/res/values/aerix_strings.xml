@@ -229,9 +229,9 @@
     <string name="aerix_settings_saturation">Saturation</string>
     <string name="aerix_settings_brightness">Brightness</string>
     <string name="aerix_settings_apply">Apply</string>
-    <string name="aerix_settings_classic_all">All Aerix Launcher settings</string>
+    <string name="aerix_settings_classic_all">All Aura Launcher settings</string>
     <string name="aerix_settings_classic_all_sub">The complete original preference tree</string>
-    <string name="aerix_settings_classic_home">Classic Aerix Launcher home</string>
+    <string name="aerix_settings_classic_home">Classic Aura Launcher home</string>
     <string name="aerix_settings_classic_home_sub">Version spinner, news, Discord, controls, .jar, logs and directory buttons</string>
 
     <!-- About -->
@@ -242,7 +242,7 @@
     <string name="aerix_about_credits">Aura Launcher customization and branding by @theanuj1k. Built on PojavLauncher / MojoLauncher (PojavLauncherTeam), Aerix and Zalith Launcher 2 (MovTery and contributors).</string>
     <string name="aerix_about_website">Website</string>
     <string name="aerix_about_source">Source code</string>
-    <string name="aerix_about_ui_source">Aerix interface source</string>
+    <string name="aerix_about_ui_source">UI foundation source</string>
 
     <!-- Navigation additions -->
     <string name="aerix_nav_content">Content</string>

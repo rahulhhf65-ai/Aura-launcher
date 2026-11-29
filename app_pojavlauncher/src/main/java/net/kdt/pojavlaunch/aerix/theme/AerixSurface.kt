@@ -30,7 +30,7 @@ import androidx.compose.ui.unit.dp
 import net.kdt.pojavlaunch.aerix.bridge.AerixPreferences
 
 object AerixSurface {
-    val canvas = Color(0xFF07131D)
+    val canvas = Color(0xFF07000F)
 
     /**
      * Scales the alpha of a surface colour by the "Layout transparency" setting.
