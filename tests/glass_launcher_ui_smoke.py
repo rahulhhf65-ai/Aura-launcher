@@ -20,7 +20,9 @@ for section in ('HOME', 'LIBRARY', 'DISCOVER', 'AERIX_CLIENT', 'SOCIALS', 'SETTI
     assert 'LauncherSection.' + section in shell, section
 assert 'AerixNavigationRail(' in shell and 'HomeScreen(activity, navigate)' in shell
 assert 'GlassHomeScreen' not in shell and 'AerixBottomNavigation' not in shell
-assert 'LauncherSection.AERIX_CLIENT' in nav and 'LauncherSection.CREATE_INSTANCE' in nav
+assert 'LauncherSection.AERIX_CLIENT' not in nav and 'LauncherSection.CREATE_INSTANCE' not in nav
+for destination in ('HOME', 'LIBRARY', 'DISCOVER', 'SERVERS', 'SETTINGS'):
+    assert 'LauncherSection.' + destination in nav, destination
 for action in ('PojavLaunchBridge.play(activity)', 'PojavInstanceBridge.edit', 'PojavNavigator.openCustomControls',
                'LauncherSection.CREATE_INSTANCE', 'LauncherSection.FILES', 'LauncherSection.LOGS'):
     assert action in home, action
@@ -36,8 +38,8 @@ assert '.bringFocusedItemIntoView()' in nav
 assert '.bringFocusedItemIntoView()' in game_menu and '.bringFocusedItemIntoView()' in client_components
 assert 'drawOutline(outline = outline, brush = sheen)' in glass
 assert 'drawOutline(outline = outline, brush = rim' in glass
-assert 'val accentDefault = Color(0xFF8DEFE0)' in surfaces # The old Aerix accent stays intact.
+assert 'val accentDefault = Color(0xFFE12BFF)' in surfaces # Aura purple is the default accent.
 assert (main / 'assets/wallpapers/aerix_twilight.jpg').is_file() # Keep previously chosen wallpaper valid.
 assert 'aerix_twilight' in (main / 'java/net/kdt/pojavlaunch/aerix/theme/AerixThemeManager.kt').read_text()
 assert 'DEFAULT_WALLPAPER = "wp_01_lush_caves"' in (main / 'java/net/kdt/pojavlaunch/aerix/bridge/AerixPreferences.kt').read_text()
-print('Original Aerix navigation, live actions and improved glass: smoke checks passed')
+print('Aura navigation, live actions and purple theme: smoke checks passed')
