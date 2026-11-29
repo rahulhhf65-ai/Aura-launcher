@@ -93,7 +93,6 @@ import net.kdt.pojavlaunch.aerix.ui.screens.OfflineAccountScreen
 import net.kdt.pojavlaunch.aerix.ui.screens.SettingsScreen
 import net.kdt.pojavlaunch.aerix.ui.screens.ServersScreen
 import net.kdt.pojavlaunch.aerix.ui.screens.SocialsScreen
-import net.kdt.pojavlaunch.aerix.ui.screens.SocialsNavigation
 import net.kdt.pojavlaunch.aerix.ui.screens.ModpacksScreen
 
 @Composable
