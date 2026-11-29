@@ -27,6 +27,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import net.kdt.pojavlaunch.aerix.bridge.AerixColorTheme
 import net.kdt.pojavlaunch.aerix.bridge.AerixPreferences
 
 object AerixSurface {
@@ -67,26 +68,38 @@ object AerixSurface {
     val auroraViolet = Color(0xFF7A71F5)
     val glassShadow = Color(0x66000610)
 
-    /** Static fallback used to define the built-in Aerix palette and wallpaper presets. */
-    val accentDefault = Color(0xFFE12BFF)
+    /** Built-in fallback, or the user's saved custom accent when CUSTOM is selected. */
+    val accentDefault: Color
+        get() = if (AerixPreferences.colorTheme == AerixColorTheme.CUSTOM) {
+            Color(AerixPreferences.customColor)
+        } else {
+            Color(0xFFE12BFF)
+        }
 
-    /** Current launcher accent; UI controls use this instead of a baked-in color. */
+    /** Current launcher accent; all shared palette tokens follow the selected custom colour. */
     val accent: Color
         @Composable get() = AerixThemeManager.currentAccent()
     val action: Color
         @Composable get() = accent
     val onAction: Color
         @Composable get() = onAccent
-    val accentSecondary = Color(0xFFB88CFF)
-    val accentGlow = Color(0x66E12BFF)
-    val accentContainerDefault = Color(0x55E12BFF)
+    val accentSecondary: Color
+        get() = if (AerixPreferences.colorTheme == AerixColorTheme.CUSTOM) {
+            accentDefault.copy(alpha = 0.82f)
+        } else Color(0xFFB88CFF)
+    val accentGlow: Color
+        get() = accentDefault.copy(alpha = 0.40f)
+    val accentContainerDefault: Color
+        get() = accentDefault.copy(alpha = 0.33f)
     val accentContainer: Color
         @Composable get() = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.33f)
-    val onAccentDefault = Color(0xFF170020)
+    val onAccentDefault: Color
+        get() = if (accentDefault.luminance() > 0.45f) Color(0xFF170020) else Color.White
     val onAccent: Color
         @Composable get() = MaterialTheme.colorScheme.onPrimary
     val onAccentContainer = Color(0xFFFFE8FF)
-    val accentLight = Color(0xFF8A00C2)
+    val accentLight: Color
+        get() = accentDefault.copy(alpha = 0.90f)
     val lightPanel = Color(0xFFFCFEFF)
     val lightTextPrimary = Color(0xFF14212B)
     val errorDarkContainer = Color(0xFF7A2635)
