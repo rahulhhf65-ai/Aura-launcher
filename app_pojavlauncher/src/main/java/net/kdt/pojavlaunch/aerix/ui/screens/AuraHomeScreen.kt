@@ -1,6 +1,8 @@
 package net.kdt.pojavlaunch.aerix.ui.screens
 
 import android.graphics.BitmapFactory
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -65,11 +67,11 @@ import net.kdt.pojavlaunch.aerix.theme.AerixSurface
 import net.kdt.pojavlaunch.aerix.theme.AerixThemeManager
 import net.kdt.pojavlaunch.aerix.ui.LauncherSection
 
-private val AuraPink = Color(0xFFFF5DB1)
-private val AuraPurple = Color(0xFF9B6DFF)
-private val AuraCanvas = Color(0xFF090711)
-private val AuraPanel = Color(0xC9141021)
-private val AuraLine = Color(0x5CBE8EFF)
+private val AuraPink = Color(0xFFE12BFF)
+private val AuraPurple = Color(0xFF7900FF)
+private val AuraCanvas = Color(0xFF07000F)
+private val AuraPanel = Color(0xD20A0615)
+private val AuraLine = Color(0xB84B0CFF)
 
 /** Aura home presentation, backed by the launcher's existing account, instance and launch bridges. */
 @Composable
@@ -87,7 +89,7 @@ fun AuraHomeScreen(activity: FragmentActivity, navigate: (LauncherSection) -> Un
         PojavAccountBridge.ensureLoaded()
         blossom = withContext(Dispatchers.IO) {
             runCatching {
-                context.assets.open("wallpapers/wp_02_cherry_blossom.webp").use { stream ->
+                context.assets.open("wallpapers/wp_04_crystal_river.webp").use { stream ->
                     BitmapFactory.decodeStream(stream)?.asImageBitmap()
                 }
             }.getOrNull()
@@ -108,9 +110,9 @@ fun AuraHomeScreen(activity: FragmentActivity, navigate: (LauncherSection) -> Un
             Box(
                 Modifier.fillMaxSize().background(
                     Brush.verticalGradient(
-                        0f to Color(0xCC0A0713),
-                        0.46f to Color(0x8F10091B),
-                        1f to Color(0xF2090711)
+                        0f to Color(0x66070012),
+                        0.46f to Color(0x4010091B),
+                        1f to Color(0xC9070012)
                     )
                 )
             )
@@ -218,16 +220,15 @@ private fun AuraBrandHeader(
 ) {
     Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)) {
-            Box(
-                Modifier.size(34.dp).clip(RoundedCornerShape(11.dp))
-                    .background(Brush.linearGradient(listOf(AuraPink, AuraPurple))),
-                contentAlignment = Alignment.Center
-            ) {
-                Text("A", color = Color.White, fontWeight = FontWeight.Black, fontSize = 23.sp)
-            }
-            Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
-                Text("AURA", color = Color.White, fontWeight = FontWeight.Black, fontSize = 16.sp, letterSpacing = 3.sp)
-                Text("MINECRAFT JAVA · ANDROID", color = Color(0xFFCFC2DA), fontSize = 8.sp, letterSpacing = 1.15.sp)
+            Image(
+                painter = painterResource(R.drawable.aura_launcher_icon),
+                contentDescription = "Aura Launcher V2",
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.size(48.dp).clip(RoundedCornerShape(12.dp))
+            )
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text("Aura Launcher", color = Color.White, fontWeight = FontWeight.Black, fontSize = 16.sp, letterSpacing = 0.2.sp)
+                Text("MINECRAFT JAVA · ANDROID", color = Color(0xFFE4D7FF), fontSize = 8.sp, letterSpacing = 1.05.sp)
             }
         }
         Surface(
@@ -253,6 +254,7 @@ private fun AuraShortcuts(
     modifier: Modifier = Modifier,
     iconOnly: Boolean = false
 ) {
+    val context = LocalContext.current
     Column(
         modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(9.dp),
@@ -275,8 +277,25 @@ private fun AuraShortcuts(
         AuraShortcutTile("Settings", "Renderer & controls", R.drawable.aerix_ic_settings_filled,
             iconOnly = iconOnly) { navigate(LauncherSection.SETTINGS) }
         Spacer(Modifier.weight(1f, fill = !iconOnly))
-        if (!iconOnly) Text("PLAY YOUR WAY", color = Color(0xFFB4A7C2), fontSize = 8.sp,
-            letterSpacing = 1.3.sp, fontWeight = FontWeight.Bold)
+        if (!iconOnly) {
+            Text("PLAY YOUR WAY", color = Color(0xFFDCCBFF), fontSize = 8.sp,
+                letterSpacing = 1.3.sp, fontWeight = FontWeight.Bold)
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(9.dp, Alignment.CenterHorizontally)
+            ) {
+                Text("Discord", color = AuraPink, fontSize = 8.sp, fontWeight = FontWeight.Bold,
+                    modifier = Modifier.clickable {
+                        runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://discord.gg/FM85dd2Nr5"))) }
+                    })
+                Text("YouTube", color = AuraPurple, fontSize = 8.sp, fontWeight = FontWeight.Bold,
+                    modifier = Modifier.clickable {
+                        runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://www.youtube.com/@AnujPlayZz_0"))) }
+                    })
+            }
+            Text("Made by @theanuj1k", color = Color(0xFFB4A7C2), fontSize = 7.sp,
+                letterSpacing = 0.2.sp, fontWeight = FontWeight.Medium)
+        }
     }
 }
 

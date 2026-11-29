@@ -8,7 +8,7 @@
   Licensed under GPL-3.0 together with the rest of the project.
 -->
 <resources>
-    <string name="aerix_brand" translatable="false">Aerix</string>
+    <string name="aerix_brand" translatable="false">Aura</string>
 
     <!-- Navigation rail -->
     <string name="aerix_nav_home">Home</string>
@@ -38,7 +38,7 @@
     <string name="aerix_home_view_all">View all</string>
     <string name="aerix_home_quick_tools">Quick tools</string>
     <!-- In game menu (full screen overlay) -->
-    <string name="aerix_ingame_menu_title">Aerix Menu</string>
+    <string name="aerix_ingame_menu_title">Aura Menu</string>
     <string name="aerix_ingame_menu_subtitle">%1$s</string>
     <string name="aerix_ingame_menu_resume">Resume game</string>
     <string name="aerix_ingame_menu_force_close">Force close game</string>
