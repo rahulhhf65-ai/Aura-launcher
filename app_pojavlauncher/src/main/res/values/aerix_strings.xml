@@ -39,7 +39,7 @@
     <string name="aerix_home_quick_tools">Quick tools</string>
     <!-- In game menu (full screen overlay) -->
     <string name="aerix_ingame_menu_title">Aura Menu</string>
-    <string name="aerix_ingame_menu_subtitle">%1$s</string>
+    <string name="aerix_ingame_menu_subtitle">Aura Launcher • %1$s</string>
     <string name="aerix_ingame_menu_resume">Resume game</string>
     <string name="aerix_ingame_menu_force_close">Force close game</string>
     <string name="aerix_ingame_menu_logs">Log output</string>
@@ -236,10 +236,10 @@
 
     <!-- About -->
     <string name="aerix_about_title">About</string>
-    <string name="aerix_about_subtitle">Aerix Launcher</string>
+    <string name="aerix_about_subtitle">Aura Launcher</string>
     <string name="aerix_about_version">Version %1$s</string>
     <string name="aerix_about_license">GNU General Public License v3.0</string>
-    <string name="aerix_about_credits">Interface ported from Aerix / Zalith Launcher 2 (MovTery and contributors). Launcher core from PojavLauncher / MojoLauncher (PojavLauncherTeam and contributors).</string>
+    <string name="aerix_about_credits">Aura Launcher customization and branding by @theanuj1k. Built on PojavLauncher / MojoLauncher (PojavLauncherTeam), Aerix and Zalith Launcher 2 (MovTery and contributors).</string>
     <string name="aerix_about_website">Website</string>
     <string name="aerix_about_source">Source code</string>
     <string name="aerix_about_ui_source">Aerix interface source</string>
@@ -564,11 +564,11 @@
     <string name="aerix_loader_finish_installer">Complete the installer to update this instance</string>
     <string name="aerix_loader_change_game_title">Change Minecraft version?</string>
     <string name="aerix_loader_change_game_warning">This updates the existing instance to a different Minecraft version. Its mods may be incompatible. Back up your worlds before launching.</string>
-    <string name="aerix_logo_size_title">In-game Aerix logo size</string>
+    <string name="aerix_logo_size_title">In-game Aura logo size</string>
     <string name="aerix_logo_size_value">Logo size: %1$d dp</string>
     <string name="aerix_logo_size_hint">Very small (20 dp) to big (96 dp). Drag the slider for a live preview. Small sizes are harder to tap.</string>
     <string name="aerix_logo_size_default">Default</string>
-    <string name="aerix_logo_size_accessibility">Aerix menu. Tap to open; drag to move; hold to resize.</string>
+    <string name="aerix_logo_size_accessibility">Aura menu. Tap to open; drag to move; hold to resize.</string>
     <string name="aerix_logo_hide_while_playing">Hide while playing</string>
     <string name="aerix_logo_hide_while_playing_hint">On: the logo disappears while you play and comes back when the in-game menu is open. If your layout has no MENU button, this logo is how the menu opens - Controls in the launcher can turn it back on.</string>
 

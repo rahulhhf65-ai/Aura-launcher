@@ -58,7 +58,7 @@ import net.kdt.pojavlaunch.aerix.components.SectionLabel
 import net.kdt.pojavlaunch.aerix.theme.AerixSpacing
 import net.kdt.pojavlaunch.aerix.theme.AerixSurface
 
-private const val TARGET_SOURCE_URL = "https://github.com/entitybrian69-bit/Aerix-launcher"
+private const val TARGET_SOURCE_URL = "https://github.com/rahulhhf65-ai/Aura-launcher"
 private const val UI_SOURCE_URL = "https://github.com/entitybrian69-bit/mirai-launcher-"
 private const val LICENSE_URL = "https://www.gnu.org/licenses/gpl-3.0.html"
 
@@ -77,7 +77,7 @@ fun AboutScreen(activity: FragmentActivity) {
         ) {
             GlassPanel(modifier = Modifier.fillMaxWidth()) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(AerixSpacing.lg)) {
-                    Image(painter = painterResource(R.drawable.aerix_logo), contentDescription = null, modifier = Modifier.size(72.dp))
+                    Image(painter = painterResource(R.drawable.aura_launcher_icon), contentDescription = null, modifier = Modifier.size(72.dp))
                     Column {
                         Text(text = stringResource(R.string.aerix_app_label), color = AerixSurface.textPrimary, fontSize = 20.sp, fontWeight = FontWeight.Black)
                         Text(text = stringResource(R.string.aerix_about_version, BuildConfig.VERSION_NAME), color = AerixSurface.textSecondary, fontSize = 12.sp)

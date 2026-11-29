@@ -80,7 +80,7 @@ fun AuraHomeScreen(activity: FragmentActivity, navigate: (LauncherSection) -> Un
     val instances = PojavInstanceBridge.instances
     val selected = PojavInstanceBridge.selected
     val account = PojavAccountBridge.current
-    val accent = AuraPink
+    val accent = AerixThemeManager.currentAccent()
     val servers = remember(context) { SavedServers.load(context) }
     var blossom by remember { mutableStateOf<ImageBitmap?>(null) }
     var instanceMenu by remember { mutableStateOf(false) }
@@ -141,8 +141,8 @@ fun AuraHomeScreen(activity: FragmentActivity, navigate: (LauncherSection) -> Un
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    AuraShortcuts(navigate, Modifier.width(146.dp).fillMaxHeight())
-                    AuraCharacterStage(account?.username, account, Modifier.weight(1f).fillMaxHeight())
+                    AuraShortcuts(navigate, Modifier.width(146.dp).fillMaxHeight(), accent = accent)
+                    AuraCharacterStage(account?.username, account, accent, Modifier.weight(1f).fillMaxHeight())
                     AuraLaunchPanel(
                         selected = selected,
                         instances = instances,
@@ -183,10 +183,11 @@ fun AuraHomeScreen(activity: FragmentActivity, navigate: (LauncherSection) -> Un
                     AuraBrandHeader(
                         modifier = Modifier.fillMaxWidth(),
                         onAccount = { navigate(LauncherSection.ACCOUNTS) },
-                        accountName = account?.username
+                        accountName = account?.username,
+                        accent = accent
                     )
                     Row(Modifier.weight(1f).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        AuraShortcuts(navigate, Modifier.width(56.dp).fillMaxHeight(), iconOnly = true)
+                        AuraShortcuts(navigate, Modifier.width(56.dp).fillMaxHeight(), iconOnly = true, accent = accent)
                         AuraCharacterStage(account?.username, account, Modifier.weight(1f).fillMaxHeight())
                     }
                     AuraCompactControls(
@@ -216,7 +217,8 @@ fun AuraHomeScreen(activity: FragmentActivity, navigate: (LauncherSection) -> Un
 private fun AuraBrandHeader(
     modifier: Modifier = Modifier,
     onAccount: () -> Unit,
-    accountName: String?
+    accountName: String?,
+    accent: Color
 ) {
     Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)) {
@@ -240,7 +242,7 @@ private fun AuraBrandHeader(
             Row(Modifier.padding(horizontal = 11.dp, vertical = 7.dp), verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 Icon(painterResource(R.drawable.aerix_ic_person_outlined), contentDescription = null,
-                    tint = AuraPink, modifier = Modifier.size(15.dp))
+                    tint = accent, modifier = Modifier.size(15.dp))
                 Text(accountName ?: "ADD ACCOUNT", color = Color.White, fontSize = 9.sp,
                     fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
@@ -252,7 +254,8 @@ private fun AuraBrandHeader(
 private fun AuraShortcuts(
     navigate: (LauncherSection) -> Unit,
     modifier: Modifier = Modifier,
-    iconOnly: Boolean = false
+    iconOnly: Boolean = false,
+    accent: Color = AuraPink
 ) {
     val context = LocalContext.current
     Column(
@@ -263,19 +266,20 @@ private fun AuraShortcuts(
         if (!iconOnly) AuraBrandHeader(
             modifier = Modifier.fillMaxWidth().padding(bottom = 5.dp),
             onAccount = { navigate(LauncherSection.ACCOUNTS) },
-            accountName = PojavAccountBridge.current?.username
+            accountName = PojavAccountBridge.current?.username,
+            accent = accent
         )
         if (!iconOnly) AuraSectionLabel("YOUR SPACE", "Everything ready for your next world")
         AuraShortcutTile("Home", "Return to your launcher", R.drawable.aerix_ic_home_filled,
-            selected = true, iconOnly = iconOnly) { navigate(LauncherSection.HOME) }
+            selected = true, iconOnly = iconOnly, accent = accent) { navigate(LauncherSection.HOME) }
         AuraShortcutTile("Library", "Instances & versions", R.drawable.aerix_ic_dashboard_filled,
-            iconOnly = iconOnly) { navigate(LauncherSection.LIBRARY) }
+            iconOnly = iconOnly, accent = accent) { navigate(LauncherSection.LIBRARY) }
         AuraShortcutTile("Discover", "Mods, packs & more", R.drawable.aerix_ic_public,
-            iconOnly = iconOnly) { navigate(LauncherSection.DISCOVER) }
+            iconOnly = iconOnly, accent = accent) { navigate(LauncherSection.DISCOVER) }
         AuraShortcutTile("Servers", "Saved Java servers", R.drawable.aerix_ic_sports_esports_outlined,
-            iconOnly = iconOnly) { navigate(LauncherSection.SERVERS) }
+            iconOnly = iconOnly, accent = accent) { navigate(LauncherSection.SERVERS) }
         AuraShortcutTile("Settings", "Renderer & controls", R.drawable.aerix_ic_settings_filled,
-            iconOnly = iconOnly) { navigate(LauncherSection.SETTINGS) }
+            iconOnly = iconOnly, accent = accent) { navigate(LauncherSection.SETTINGS) }
         Spacer(Modifier.weight(1f, fill = !iconOnly))
         if (!iconOnly) {
             Text("PLAY YOUR WAY", color = Color(0xFFDCCBFF), fontSize = 8.sp,
@@ -314,6 +318,7 @@ private fun AuraShortcutTile(
     icon: Int,
     selected: Boolean = false,
     iconOnly: Boolean = false,
+    accent: Color,
     onClick: () -> Unit
 ) {
     Surface(
@@ -321,7 +326,7 @@ private fun AuraShortcutTile(
         onClick = onClick,
         shape = RoundedCornerShape(15.dp),
         color = if (selected) Color(0xB629172F) else Color(0x83110E1A),
-        border = BorderStroke(1.dp, if (selected) AuraPink.copy(alpha = 0.65f) else Color(0x32FFFFFF))
+        border = BorderStroke(1.dp, if (selected) accent.copy(alpha = 0.65f) else Color(0x32FFFFFF))
     ) {
         Row(
             Modifier.padding(horizontal = if (iconOnly) 0.dp else 10.dp, vertical = if (iconOnly) 10.dp else 9.dp),
@@ -329,7 +334,7 @@ private fun AuraShortcutTile(
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Icon(painterResource(icon), contentDescription = title,
-                tint = if (selected) AuraPink else Color(0xFFD8CFE2), modifier = Modifier.size(19.dp))
+                tint = if (selected) accent else Color(0xFFD8CFE2), modifier = Modifier.size(19.dp))
             if (!iconOnly) Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(title, color = Color.White, fontSize = 10.sp, fontWeight = FontWeight.Bold)
                 Text(subtitle, color = Color(0xFFB4A7C2), fontSize = 8.sp,
@@ -343,6 +348,7 @@ private fun AuraShortcutTile(
 private fun AuraCharacterStage(
     accountName: String?,
     account: net.kdt.pojavlaunch.aerix.bridge.AerixAccount?,
+    accent: Color,
     modifier: Modifier = Modifier
 ) {
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -364,7 +370,7 @@ private fun AuraCharacterStage(
             Modifier.weight(1f).fillMaxWidth().clip(RoundedCornerShape(26.dp))
                 .drawWithCache {
                     val glow = Brush.radialGradient(
-                        listOf(AuraPurple.copy(alpha = 0.28f), AuraPink.copy(alpha = 0.10f), Color.Transparent),
+                        listOf(accent.copy(alpha = 0.28f), accent.copy(alpha = 0.10f), Color.Transparent),
                         center = Offset(size.width / 2f, size.height * 0.63f), radius = size.minDimension * 0.54f
                     )
                     onDrawBehind { drawRect(glow) }
@@ -423,14 +429,14 @@ private fun AuraLaunchPanel(
                         Row(Modifier.padding(10.dp), verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             Icon(painterResource(R.drawable.aerix_ic_videogame_asset_outlined), contentDescription = null,
-                                tint = AuraPink, modifier = Modifier.size(20.dp))
+                                tint = accent, modifier = Modifier.size(20.dp))
                             Column(Modifier.weight(1f)) {
                                 Text(selected?.name ?: "Choose a world", color = Color.White,
                                     fontSize = 11.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                 Text(selected?.versionId ?: "Select an instance", color = Color(0xFFC8B9D2),
                                     fontSize = 9.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                             }
-                            Text("⌄", color = AuraPink, fontSize = 17.sp, fontWeight = FontWeight.Bold)
+                            Text("⌄", color = accent, fontSize = 17.sp, fontWeight = FontWeight.Bold)
                         }
                     }
                     DropdownMenu(expanded = expanded, onDismissRequest = onDismiss) {
@@ -463,7 +469,7 @@ private fun AuraLaunchPanel(
                     horizontalArrangement = Arrangement.SpaceBetween) {
                     AuraEyebrow("SERVER INFO")
                     Icon(painterResource(R.drawable.aerix_ic_chevron_right), contentDescription = "Open servers",
-                        tint = AuraPurple, modifier = Modifier.size(16.dp))
+                        tint = accent, modifier = Modifier.size(16.dp))
                 }
                 Text(if (serverCount == 0) "No saved servers yet" else "$serverCount saved Java server${if (serverCount == 1) "" else "s"}",
                     color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold)
@@ -471,7 +477,7 @@ private fun AuraLaunchPanel(
                     fontSize = 9.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 if (serverAddress != null) {
                     Surface(onClick = onJoinServer, shape = CircleShape,
-                        color = AuraPurple.copy(alpha = 0.18f), border = BorderStroke(1.dp, AuraPurple.copy(alpha = 0.55f))) {
+                        color = accent.copy(alpha = 0.18f), border = BorderStroke(1.dp, accent.copy(alpha = 0.55f))) {
                         Text("QUICK JOIN", color = Color(0xFFE8DAFF), fontSize = 8.sp, fontWeight = FontWeight.ExtraBold,
                             letterSpacing = 0.8.sp, modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp))
                     }
@@ -498,7 +504,7 @@ private fun AuraLaunchPanel(
         }
 
         Spacer(Modifier.weight(1f, fill = true))
-        AuraPlayButton(onClick = onPlay, enabled = selected != null, modifier = Modifier.fillMaxWidth())
+        AuraPlayButton(onClick = onPlay, enabled = selected != null, accent = accent, modifier = Modifier.fillMaxWidth())
         Text("MINECRAFT: JAVA EDITION", color = Color(0xFFB9ADBF), fontSize = 8.sp,
             letterSpacing = 1.1.sp, fontWeight = FontWeight.Bold,
             modifier = Modifier.align(Alignment.CenterHorizontally))
@@ -540,29 +546,29 @@ private fun AuraCompactControls(
                     DropdownMenuItem(text = { Text("Manage instances…") }, onClick = { onDismiss(); onInstances() })
                 }
             }
-            AuraPlayButton(onClick = onPlay, enabled = selected != null, modifier = Modifier.width(120.dp))
+            AuraPlayButton(onClick = onPlay, enabled = selected != null, accent = accent, modifier = Modifier.width(120.dp))
         }
         Surface(onClick = onServers, shape = RoundedCornerShape(12.dp), color = Color(0x99140F20),
             border = BorderStroke(1.dp, Color(0x447A5DC1))) {
             Row(Modifier.fillMaxWidth().padding(horizontal = 11.dp, vertical = 7.dp),
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
                 Icon(painterResource(R.drawable.aerix_ic_sports_esports_outlined), contentDescription = null,
-                    tint = AuraPurple, modifier = Modifier.size(16.dp))
+                    tint = accent, modifier = Modifier.size(16.dp))
                 Text("SERVER HUB", color = Color.White, fontSize = 9.sp, fontWeight = FontWeight.Bold)
                 Text("$serverCount saved", color = Color(0xFFC8B9D2), fontSize = 9.sp, modifier = Modifier.weight(1f))
-                Text("OPEN  ›", color = AuraPink, fontSize = 8.sp, fontWeight = FontWeight.ExtraBold)
+                Text("OPEN  ›", color = accent, fontSize = 8.sp, fontWeight = FontWeight.ExtraBold)
             }
         }
     }
 }
 
 @Composable
-private fun AuraPlayButton(onClick: () -> Unit, enabled: Boolean, modifier: Modifier = Modifier) {
+private fun AuraPlayButton(onClick: () -> Unit, enabled: Boolean, accent: Color, modifier: Modifier = Modifier) {
     val buttonShape = RoundedCornerShape(18.dp)
     Box(
         modifier = modifier.height(52.dp).drawWithCache {
             val glow = Brush.radialGradient(
-                listOf(AuraPink.copy(alpha = 0.48f), AuraPurple.copy(alpha = 0.12f), Color.Transparent),
+                listOf(accent.copy(alpha = 0.48f), accent.copy(alpha = 0.12f), Color.Transparent),
                 center = Offset(size.width / 2f, size.height / 2f), radius = size.maxDimension * 1.18f
             )
             onDrawBehind { drawRect(glow) }
@@ -577,7 +583,7 @@ private fun AuraPlayButton(onClick: () -> Unit, enabled: Boolean, modifier: Modi
             contentColor = Color.White
         ) {
             Box(Modifier.fillMaxSize().background(
-                Brush.horizontalGradient(listOf(Color(0xFFFF4DA6), Color(0xFFB84CFF), Color(0xFF8658FF)))
+                Brush.horizontalGradient(listOf(accent, accent.copy(alpha = 0.88f), accent.copy(alpha = 0.72f)))
             ), contentAlignment = Alignment.Center) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Icon(painterResource(R.drawable.aerix_ic_play_arrow_filled), contentDescription = null,
