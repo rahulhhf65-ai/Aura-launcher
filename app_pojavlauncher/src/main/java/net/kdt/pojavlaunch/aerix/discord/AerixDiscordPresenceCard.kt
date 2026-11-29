@@ -1,5 +1,5 @@
 /*
- * Aerix Launcher UI layer for PojavLauncher.
+ * Aura Launcher UI layer for PojavLauncher.
  * Settings card + live interactive preview for Discord Rich Presence.
  *
  * This program is free software: you can redistribute it and/or modify
@@ -76,7 +76,7 @@ import net.kdt.pojavlaunch.aerix.theme.AerixThemeManager
 /**
  * "Discord Rich Presence" settings group:
  * 1. Master Rich Presence toggle (clears on exit).
- * 2. Mode toggle between **Hybrid Official Minecraft Game Profile in-game** and **Aerix Launcher
+ * 2. Mode toggle between **Hybrid Official Minecraft Game Profile in-game** and **Aura Launcher
  *    Card everywhere**.
  * 3. Toggle for **Cover Art, Clickable Info Links & Profile Action Buttons**.
  * 4. Live Discord profile card preview + optional custom Application ID override.
@@ -131,7 +131,7 @@ fun DiscordPresenceSettingsCard() {
             summary = "Hybrid mode: shows the clickable Aura Launcher card while in the launcher, " +
                 "and switches to Minecraft's verified Discord ID while playing so tapping your " +
                 "presence opens Minecraft's official full Game Profile sheet (\u201Cvia Aura Launcher\u201D). " +
-                "Turn off to keep \u201CAerix Launcher\u201D as the card title everywhere.",
+                "Turn off to keep \u201CAura Launcher\u201D as the card title everywhere.",
             checked = gameProfileMode,
             enabled = enabled,
             onCheckedChange = { on ->
@@ -208,7 +208,7 @@ private fun DiscordRichPresenceLivePreview(
     }
     val detailsLine = when {
         usingOfficialMcProfile -> "Playing Minecraft 1.21.4 · via Aura Launcher"
-        previewInGame -> "Aerix Launcher · Survival SMP"
+        previewInGame -> "Aura Launcher · Survival SMP"
         else -> "Browsing the dashboard"
     }
     val stateLine = if (usingOfficialMcProfile) "Survival SMP (2 of 4)" else null
