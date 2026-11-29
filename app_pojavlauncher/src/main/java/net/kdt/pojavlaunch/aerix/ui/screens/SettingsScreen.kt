@@ -1732,7 +1732,7 @@ private fun AboutInfoTabContent(activity: FragmentActivity) {
                     AboutRowCard(
                         iconRes = R.drawable.aura_launcher_icon,
                         iconTint = Color.Unspecified,
-                        title = "Made by @theanuj1k",
+                        title = "Made by Anuj",
                         subtitle = "Aura Launcher creator",
                         actions = {
                             AboutPillButton("YouTube", accent) {
