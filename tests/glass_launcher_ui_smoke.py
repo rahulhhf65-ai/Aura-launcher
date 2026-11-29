@@ -41,5 +41,5 @@ assert 'drawOutline(outline = outline, brush = rim' in glass
 assert 'val accentDefault = Color(0xFFE12BFF)' in surfaces # Aura purple is the default accent.
 assert (main / 'assets/wallpapers/aerix_twilight.jpg').is_file() # Keep previously chosen wallpaper valid.
 assert 'aerix_twilight' in (main / 'java/net/kdt/pojavlaunch/aerix/theme/AerixThemeManager.kt').read_text()
-assert 'DEFAULT_WALLPAPER = "wp_01_lush_caves"' in (main / 'java/net/kdt/pojavlaunch/aerix/bridge/AerixPreferences.kt').read_text()
+assert 'DEFAULT_WALLPAPER = "wp_22_amethyst_geode"' in (main / 'java/net/kdt/pojavlaunch/aerix/bridge/AerixPreferences.kt').read_text()
 print('Aura navigation, live actions and purple theme: smoke checks passed')
