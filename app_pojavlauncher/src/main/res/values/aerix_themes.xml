@@ -2,7 +2,7 @@
 <resources>
     <!-- Launch theme of the entry activity: Aerix mark on the Aerix canvas, full screen. -->
     <style name="Aerix.SplashScreen" parent="MojoLauncher.AppTheme">
-        <item name="android:windowBackground">@drawable/aerix_splash</item>
+        <item name="android:windowBackground">@color/aerix_canvas</item>
         <item name="android:windowFullscreen">true</item>
         <item name="android:windowContentOverlay">@null</item>
         <item name="android:windowDisablePreview">false</item>
